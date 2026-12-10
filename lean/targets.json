@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111057-9303-KovacecStrengthenedMarcusDeOliveiraConjecture7",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A=\\{a_1,\\ldots,a_n\\}$ and $B=\\{b_1,\\ldots,b_n\\}$ be multisets of complex numbers. Write $D_A=\\operatorname{diag}(a_1,\\ldots,a_n)$ and $D_B=\\operatorname{diag}(b_1,\\ldots,b_n)$. Define the determinant range by\n$$\n\\Delta(A,B)=\\{\\det(D_A+UD_BU^*):U\\in\\mathrm{U}(n)\\}.\n$$\n\nFor $\\sigma\\in S_n$, put $z_\\sigma=\\prod_{i=1}^n(a_i+b_{\\sigma(i)})$. Form the graph $G(A,B)$ by taking the union of the closed straight line segments $[z_\\sigma,z_{\\sigma\\circ(i\\,j)}]$ over $\\sigma\\in S_n$ and distinct indices $i,j$. A point $p\\in\\mathbb{C}$ is exterior to $G(A,B)$ if for every real $M>0$ there is a $q\\in\\mathbb{C}$ with $|p-q|=M$ and $[p,q]\\cap G(A,B)=\\varnothing$.\n\nSuppose the boundary $J$ of the set of exterior points is a Jordan curve. Let $J(A,B)$ be the bounded connected component of $\\mathbb{C}\\setminus J$. Must\n$$\n\\Delta(A,B)\\subseteq\\overline{J(A,B)}\n$$\nhold for every such pair $A,B$?",
+          "title": "Kovačec’s strengthened Marcus–de Oliveira conjecture (Conjecture 7)",
+          "value": "The proposed enclosure uses the transposition segments between permutation products. It asks those segments to give a determinant bound sharper than the convex hull in the classical Marcus–de Oliveira conjecture."
+        },
+        "zh": {
+          "statement": "设 $A=\\{a_1,\\ldots,a_n\\}$ 和 $B=\\{b_1,\\ldots,b_n\\}$ 是两个含 $n$ 个复数的多重集。记 $D_A=\\operatorname{diag}(a_1,\\ldots,a_n)$、$D_B=\\operatorname{diag}(b_1,\\ldots,b_n)$。定义行列式的值域\n$$\n\\Delta(A,B)=\\{\\det(D_A+UD_BU^*):U\\in\\mathrm{U}(n)\\}.\n$$\n\n对每个 $\\sigma\\in S_n$，令 $z_\\sigma=\\prod_{i=1}^n(a_i+b_{\\sigma(i)})$。将所有 $\\sigma\\in S_n$ 及不同指标 $i,j$ 对应的闭直线段 $[z_\\sigma,z_{\\sigma\\circ(i\\,j)}]$ 取并集，得到图 $G(A,B)$。若对每个实数 $M>0$，都存在 $q\\in\\mathbb{C}$ 使得 $|p-q|=M$ 且 $[p,q]\\cap G(A,B)=\\varnothing$，则称 $p\\in\\mathbb{C}$ 为 $G(A,B)$ 的外部点。\n\n假设全体外部点所成集合的边界 $J$ 是若尔当曲线。令 $J(A,B)$ 为 $\\mathbb{C}\\setminus J$ 的有界连通分支。问对任意满足上述条件的 $A,B$，是否都有\n$$\n\\Delta(A,B)\\subseteq\\overline{J(A,B)}\\,?\n$$",
+          "title": "Kovačec 的强化马库斯–德奥利维拉猜想（猜想 7）",
+          "value": "这个包络由置换乘积之间的换位线段构成。原题问这些线段能否给出比经典马库斯–德奥利维拉猜想中的凸包更紧的行列式值域约束。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexander Kovačec"
+        ],
+        "locator": "DMUC Preprint 26-11, v1, §2, p. 5, Conjecture 7 and Definition 6(b).",
+        "path": "README.md",
+        "prior_credit": "Alexander Kovačec proposed Conjecture 7 in v1 and reports a four-dimensional counterexample found in June 2026. His November 2026 revision presents independent three-dimensional counterexamples by Wenlin Zhang and Haobo Ma, and by Dev D. Goyal. TrureTuring formalizes the Zhang–Ma witness and refutes v1 Conjecture 7 in the pinned result declaration.",
+        "revision": "69f81e3a2724f50d0260e22f194baa225b64d44f",
+        "sha256": "24b6815f40c5f1819f0dc66da0024b609542e14d2e338f1b06492fe243e3103f"
+      },
+      "state": "preparing",
+      "target_digest": "918ffc04395c959822f23108821911de72776d410af1c889686f3a357f787eff"
+    }
+  }
 }
