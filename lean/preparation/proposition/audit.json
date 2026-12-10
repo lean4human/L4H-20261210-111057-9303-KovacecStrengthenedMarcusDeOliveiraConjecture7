@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty and singleton index sets create no transposition edges. Their empty graph has no Jordan frontier, so no extra case is asserted.",
+      "clause": "spectra",
+      "conclusion": "The resulting proposition makes the conditional upper inclusion for every such pair of spectra.",
+      "definitions": "Functions on Fin n encode the listed eigenvalues of the multisets with repetitions retained.",
+      "dependencies": "Finite indexing and complex numbers are supplied by Mathlib. Choosing a listing of a multiset preserves multiplicities.",
+      "hypotheses": "Both spectra have the same size and have complex entries. Neither distinctness nor any reality condition is imposed.",
+      "nonvacuity": "There is no impossible spectral side condition. The published three-dimensional Zhang–Ma pair is a concrete instance satisfying the geometric conditions.",
+      "quantifiers": "The outer quantifiers range over every natural dimension and both finite indexed families of that size.",
+      "scope_and_credit": "Alexander Kovačec proposed the equal-size universal conjecture in v1, §2, p. 5, Conjecture 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity matrix is allowed and yields the identity-permutation product. Repeated spectral values do not invalidate the formula.",
+      "clause": "determinant-range",
+      "conclusion": "The range is the left-hand set in the upper inclusion. Its elements are determinants of the sum, with only D_B conjugated.",
+      "definitions": "diagonal forms D_A and D_B, Matrix star gives the conjugate transpose, and det applies to their indicated matrix sum.",
+      "dependencies": "The correspondence uses Mathlib complex matrix multiplication, the unitary group, conjugate transpose and determinant.",
+      "hypotheses": "U is required to be a complex n by n unitary matrix. This definition imposes neither a graph condition nor a simple connectedness hypothesis.",
+      "nonvacuity": "A unitary identity exists in each size, so the determinant range is nonempty regardless of whether a Jordan boundary exists.",
+      "quantifiers": "Membership in the range means that some unitary U realizes the determinant, so the set includes the determinants from all such U.",
+      "scope_and_credit": "This is the determinant-region notation of v1 §1, p. 2, also retained in v2 §1, PDF p. 2 and used by the classical conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero the product is the empty product. Equal products can coincide at any size without changing the set of graph segments.",
+      "clause": "permutation-products",
+      "conclusion": "Each product defines one complex graph vertex and is evaluated before constructing the transposition edges.",
+      "definitions": "Equiv.Perm (Fin n) realizes S_n and the factor at index i is a i plus b evaluated at sigma i.",
+      "dependencies": "The only ingredients here are finite products, finite permutations and addition and multiplication in the complex field.",
+      "hypotheses": "A permutation is of positions, so equal eigenvalues or coincident permutation products remain admissible.",
+      "nonvacuity": "Every finite index set has the identity permutation. Thus the product definition is meaningful even if the graph hypothesis fails.",
+      "quantifiers": "For every permutation sigma of the index set, the product is taken over every index exactly once.",
+      "scope_and_credit": "The permutation-point formula comes from Kovačec v1 §1, p. 2. The same formula is reproduced in v2 §1, PDF p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Duplicate orientations or overlapping edges do not alter the union. If endpoint values coincide, their segment is the singleton endpoint.",
+      "clause": "transposition-graph",
+      "conclusion": "The union is the plane subset tested for disjointness in the straight-segment definition of exterior.",
+      "definitions": "The endpoints are the permutation products for sigma and its right composite with the position swap of i and j.",
+      "dependencies": "Finite index swaps act by composition of permutations. Real affine segments model the closed planar line segments in the source.",
+      "hypotheses": "The indices must differ so the index operation is a transposition. The endpoint values themselves may coincide.",
+      "nonvacuity": "For n at least two every permutation has an incident edge. For n below two the edge union is empty and the Jordan hypothesis fails.",
+      "quantifiers": "Every permutation and every ordered pair of distinct indices contribute a closed real segment to the union.",
+      "scope_and_credit": "Kovačec describes adjacent permutations and the metric linear graph in v1 §2, p. 4, including Definition 6(a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "M equal to zero is excluded. When p lies on an edge even the first endpoint of the segment precludes disjointness.",
+      "clause": "segment-exterior",
+      "conclusion": "The defining predicate collects exterior points, and its frontier supplies the curve considered by the conjecture.",
+      "definitions": "dist is the ordinary complex-plane distance. Disjoint tests the entire closed real segment against the union of graph edges.",
+      "dependencies": "This clause uses Euclidean distance, real segments and set disjointness. Disjointness from a union is disjointness from every edge.",
+      "hypotheses": "M is a strictly positive real and the distance equality and edge avoidance must hold for the same endpoint q.",
+      "nonvacuity": "The radius condition can be realized for an empty graph. The pinned nonempty graph example also has a genuine exterior with Jordan frontier.",
+      "quantifiers": "For each complex p and every positive real M there must exist an endpoint q, allowed to depend on M, at exactly that distance.",
+      "scope_and_credit": "The straight-segment requirement is from v1 §2, p. 5, Definition 6(b). The revised definition in v2 accepts avoiding curves.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A frontier that is empty, collapses to a point, or otherwise fails to be a Jordan curve does not activate the implication.",
+      "clause": "jordan-frontier",
+      "conclusion": "The Jordan hypothesis identifies J and enables the bounded-component interpretation of the next target clause.",
+      "definitions": "IsJordanCurve states that the entire frontier is the range of a continuous injective map from Circle into the complex plane.",
+      "dependencies": "The Lean definition uses the unit circle and its inherited topology, continuity, injectivity, range and topological frontier.",
+      "hypotheses": "The frontier is taken after forming the exterior under v1 Definition 6(b). No assumption of simple connectedness of the determinant range appears.",
+      "nonvacuity": "The fixed three-dimensional witness supplies a continuous injective circle parametrization of its exterior frontier.",
+      "quantifiers": "For each spectral pair the implication is triggered when the whole exterior frontier has a Jordan parametrization.",
+      "scope_and_credit": "The conditional Jordan-boundary setting is Kovačec v1 §2, p. 5. The same target is refuted by the pinned Zhang–Ma formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Points of J are excluded as selectors. The unbounded exterior component does not satisfy the boundedness hypothesis.",
+      "clause": "bounded-component",
+      "conclusion": "Using any point in the bounded Jordan interior selects the same component, recovering the source’s unique bounded component.",
+      "definitions": "connectedComponentIn is formed in the complement of the frontier. Under Jordan separation its sole bounded component is J(A,B).",
+      "dependencies": "Jordan separation justifies the equivalence to the source in prose. The Lean target uses connectedComponentIn and Bornology.IsBounded directly.",
+      "hypotheses": "The point x must lie outside J and its component in that complement must be bounded in the ordinary plane.",
+      "nonvacuity": "A planar Jordan curve has a nonempty bounded complementary component, so there are component selectors whenever the Jordan hypothesis holds.",
+      "quantifiers": "The target quantifies over each point of the complement and applies the conclusion whenever its connected component is bounded.",
+      "scope_and_credit": "This interpretation is the bounded component in Kovačec v1 §2, p. 5 and in the frozen manuscript’s definitions and assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Closure allows boundary points on J. Replacing it by the open interior would change the target, as would reversing the subset sign.",
+      "clause": "upper-inclusion",
+      "conclusion": "The inclusion points from determinant range to closure. The reference solution proves the negation of this entire universal inclusion.",
+      "definitions": "The left side is the full determinant range and the right side is the usual topological closure of the connected component in the complement.",
+      "dependencies": "Mathlib supplies subset and closure. The independent reference proof imports TrureTuring at the pinned revision and is subject to topic CI.",
+      "hypotheses": "The inclusion relies on the stated Jordan and bounded-component conditions. There is no convex hull or simply connected determinant range assumption.",
+      "nonvacuity": "The witness yields a unitary determinant outside the closure while the Jordan and boundedness conditions both hold.",
+      "quantifiers": "Every determinant value lies in the closure of the selected bounded component if all antecedents hold, for every permitted dimension and pair.",
+      "scope_and_credit": "The forward inclusion is Kovačec’s v1 Conjecture 7, §2, p. 5. V2 §4 reproduces the independent Zhang–Ma and Goyal counterexamples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf545be9cec9c3a35ccce466791aff68ea55508ae938dce1093ecdbe4f5ef7a3",
+  "repository": "lean4human/L4H-20261210-111057-9303-KovacecStrengthenedMarcusDeOliveiraConjecture7",
+  "reviewer_operation": "site-review-2ImVGNYPuj9DyWhhigJ-3iKSVnImWfigdVx2UlhPRLg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover the two arbitrary equally sized complex multisets, the determinant range and permutation products from v1 §1, the transposition graph and straight-segment exterior from v1 §2, the Jordan-frontier hypothesis, the bounded complementary component, and the upper inclusion into its closure. The selected component is precisely the one guaranteed by Jordan separation. The original direction and the distinction between the v1 conjecture and the v2 counterexamples are retained.",
+  "source_digest": "24b6815f40c5f1819f0dc66da0024b609542e14d2e338f1b06492fe243e3103f",
+  "target_id": "proposition"
+}

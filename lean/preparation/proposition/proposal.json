@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=\\{a_1,\\ldots,a_n\\}$ and $B=\\{b_1,\\ldots,b_n\\}$ be multisets of complex numbers.",
+      "id": "spectra",
+      "lean_fragment": "∀ (n : ℕ) (a b : Fin n → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Delta(A,B)=\\{\\det(D_A+UD_BU^*):U\\in\\mathrm{U}(n)\\}.\n$$",
+      "id": "determinant-range",
+      "lean_fragment": "{z | ∃ U ∈ unitaryGroup (Fin n) ℂ, z = (diagonal a + U * diagonal b * star U).det}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\sigma\\in S_n$, put $z_\\sigma=\\prod_{i=1}^n(a_i+b_{\\sigma(i)})$.",
+      "id": "permutation-products",
+      "lean_fragment": "∏ i, (a i + b (sigma i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the graph $G(A,B)$ by taking the union of the closed straight line segments $[z_\\sigma,z_{\\sigma\\circ(i\\,j)}]$ over $\\sigma\\in S_n$ and distinct indices $i,j$.",
+      "id": "transposition-graph",
+      "lean_fragment": "⋃ (sigma : Equiv.Perm (Fin n)) (i : Fin n) (j : Fin n) (_ : i ≠ j),\n    segment ℝ (KovacecMOC.sigmaPoint a b sigma)\n      (KovacecMOC.sigmaPoint a b (sigma * Equiv.swap i j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A point $p\\in\\mathbb{C}$ is exterior to $G(A,B)$ if for every real $M>0$ there is a $q\\in\\mathbb{C}$ with $|p-q|=M$ and $[p,q]\\cap G(A,B)=\\varnothing$.",
+      "id": "segment-exterior",
+      "lean_fragment": "{p | ∀ M : ℝ, 0 < M → ∃ q : ℂ, dist p q = M ∧ Disjoint (segment ℝ p q) G}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the boundary $J$ of the set of exterior points is a Jordan curve.",
+      "id": "jordan-frontier",
+      "lean_fragment": "KovacecMOC.IsJordanCurve (frontier (KovacecMOC.exterior (KovacecMOC.graph a b))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $J(A,B)$ be the bounded connected component of $\\mathbb{C}\\setminus J$.",
+      "id": "bounded-component",
+      "lean_fragment": "∀ x ∉ frontier (KovacecMOC.exterior (KovacecMOC.graph a b)),\n        Bornology.IsBounded\n          (connectedComponentIn (frontier (KovacecMOC.exterior (KovacecMOC.graph a b)))ᶜ x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\nFor $\\sigma\\in S_n$, put $z_\\sigma=\\prod_{i=1}^n(a_i+b_{\\sigma(i)})$. Form the graph $G(A,B)$ by taking the union of the closed straight line segments $[z_\\sigma,z_{\\sigma\\circ(i\\,j)}]$ over $\\sigma\\in S_n$ and distinct indices $i,j$. A point $p\\in\\mathbb{C}$ is exterior to $G(A,B)$ if for every real $M>0$ there is a $q\\in\\mathbb{C}$ with $|p-q|=M$ and $[p,q]\\cap G(A,B)=\\varnothing$.\n\nSuppose the boundary $J$ of the set of exterior points is a Jordan curve. Let $J(A,B)$ be the bounded connected component of $\\mathbb{C}\\setminus J$. Must\n$$",
+      "id": "upper-inclusion",
+      "lean_fragment": "KovacecMOC.detRange a b ⊆\n            closure (connectedComponentIn\n              (frontier (KovacecMOC.exterior (KovacecMOC.graph a b)))ᶜ x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69f81e3a2724f50d0260e22f194baa225b64d44f",
+  "reading": {
+    "en": {
+      "contribution": "The file formalizes the v1 upper inclusion for arbitrary equally sized complex multisets, using the straight-segment exterior and the closure of the bounded complementary component. The pinned TrureTuring result formalizes a three-dimensional counterexample to precisely that inclusion.",
+      "credit": "Alexander Kovačec posed Conjecture 7 in DMUC Preprint 26-11 v1. In v2 he reports his four-dimensional counterexample and presents independent three-dimensional examples by Wenlin Zhang and Haobo Ma, and by Dev D. Goyal. The TrureTuring declaration formalizes the Zhang–Ma example.",
+      "motivation": "The original Marcus–de Oliveira conjecture proposes a convex-hull upper bound for determinants of sums with prescribed normal spectra. Kovačec asked whether the region enclosed by the Jordan frontier of the straight-segment exterior of the transposition graph gives a sharper bound.",
+      "statement": "Let $A=\\{a_1,\\ldots,a_n\\}$ and $B=\\{b_1,\\ldots,b_n\\}$ be multisets of complex numbers. Write $D_A=\\operatorname{diag}(a_1,\\ldots,a_n)$ and $D_B=\\operatorname{diag}(b_1,\\ldots,b_n)$. Define the determinant range by\n$$\n\\Delta(A,B)=\\{\\det(D_A+UD_BU^*):U\\in\\mathrm{U}(n)\\}.\n$$\n\nFor $\\sigma\\in S_n$, put $z_\\sigma=\\prod_{i=1}^n(a_i+b_{\\sigma(i)})$. Form the graph $G(A,B)$ by taking the union of the closed straight line segments $[z_\\sigma,z_{\\sigma\\circ(i\\,j)}]$ over $\\sigma\\in S_n$ and distinct indices $i,j$. A point $p\\in\\mathbb{C}$ is exterior to $G(A,B)$ if for every real $M>0$ there is a $q\\in\\mathbb{C}$ with $|p-q|=M$ and $[p,q]\\cap G(A,B)=\\varnothing$.\n\nSuppose the boundary $J$ of the set of exterior points is a Jordan curve. Let $J(A,B)$ be the bounded connected component of $\\mathbb{C}\\setminus J$. Must\n$$\n\\Delta(A,B)\\subseteq\\overline{J(A,B)}\n$$\nhold for every such pair $A,B$?",
+      "title": "Kovačec’s strengthened Marcus–de Oliveira conjecture (Conjecture 7)"
+    },
+    "zh": {
+      "contribution": "Lean 按 v1 的直线段避障定义构造外部，对任意等大小的复数多重集陈述行列式值域是否包含于有界补连通分支的闭包。固定的 TrureTuring 声明形式化了这一全称包含式的三维反例。",
+      "credit": "Alexander Kovačec 在 DMUC 预印本 26-11 v1 提出猜想 7，并在 v2 报告自己的四维反例。v2 分别记载 Wenlin Zhang 与 Haobo Ma 以及 Dev D. Goyal 给出的独立三维反例。固定的 TrureTuring 声明形式化 Zhang–Ma 的例子。",
+      "motivation": "经典马库斯–德奥利维拉猜想用置换乘积的凸包约束给定谱的正规矩阵之和的行列式。Kovačec 进一步问，能否用换位图外部的若尔当边界所围成的区域给出更紧的上界。",
+      "statement": "设 $A=\\{a_1,\\ldots,a_n\\}$ 和 $B=\\{b_1,\\ldots,b_n\\}$ 是两个含 $n$ 个复数的多重集。记 $D_A=\\operatorname{diag}(a_1,\\ldots,a_n)$、$D_B=\\operatorname{diag}(b_1,\\ldots,b_n)$。定义行列式的值域\n$$\n\\Delta(A,B)=\\{\\det(D_A+UD_BU^*):U\\in\\mathrm{U}(n)\\}.\n$$\n\n对每个 $\\sigma\\in S_n$，令 $z_\\sigma=\\prod_{i=1}^n(a_i+b_{\\sigma(i)})$。将所有 $\\sigma\\in S_n$ 及不同指标 $i,j$ 对应的闭直线段 $[z_\\sigma,z_{\\sigma\\circ(i\\,j)}]$ 取并集，得到图 $G(A,B)$。若对每个实数 $M>0$，都存在 $q\\in\\mathbb{C}$ 使得 $|p-q|=M$ 且 $[p,q]\\cap G(A,B)=\\varnothing$，则称 $p\\in\\mathbb{C}$ 为 $G(A,B)$ 的外部点。\n\n假设全体外部点所成集合的边界 $J$ 是若尔当曲线。令 $J(A,B)$ 为 $\\mathbb{C}\\setminus J$ 的有界连通分支。问对任意满足上述条件的 $A,B$，是否都有\n$$\n\\Delta(A,B)\\subseteq\\overline{J(A,B)}\\,?\n$$",
+      "title": "Kovačec 的强化马库斯–德奥利维拉猜想（猜想 7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111057-9303-KovacecStrengthenedMarcusDeOliveiraConjecture7",
+  "review_scope": {
+    "boundary_cases": "Repeated spectral entries and coincident permutation products are retained. For n below two the edge union is empty and its exterior has empty frontier, which cannot satisfy the Jordan hypothesis. Closure includes the boundary of the bounded component and the exterior definition restricts radii to positive reals.",
+    "correspondence": {
+      "conclusion": "The determinant range is contained in the closure of the bounded component. The request registers the positive universal conjecture, and the existing citation proves its negation.",
+      "correspondence": "Finite indexing preserves the two multisets with multiplicity. Jordan separation identifies the unique bounded component of the complement, so quantifying over its points is equivalent to using the component denoted J(A,B).",
+      "definitions": "The finite complex multisets, unitary determinant range, permutation products, closed transposition segments and straight-segment exterior match the v1 definitions. The Jordan curve is the full image of a continuous injective map from the circle.",
+      "hypotheses": "The exterior frontier must be a Jordan curve. For a point in its complement, the target requires boundedness of its connected component to select the Jordan interior.",
+      "reviewer": "site-review-2ImVGNYPuj9DyWhhigJ-3iKSVnImWfigdVx2UlhPRLg",
+      "scope": "The audit covers the v1 Conjecture 7 only. The classical convex-hull conjecture, v2 conditional lower inclusion and v2 research questions have distinct scopes and coordinates.",
+      "source_statement": "The registered question is Kovačec’s DMUC Preprint 26-11 v1, §2, p. 5, Conjecture 7, read with Definition 6(b) and the definitions on pp. 2 and 4."
+    },
+    "dependencies": "The frozen target imports Mathlib for the finite, matrix, metric and topological definitions. The separate Solution.lean cites TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. Jordan separation explains the correspondence of the source and Lean component selectors.",
+    "domains": "The dimension is natural, the spectra are Fin n-indexed complex families and the permutation group acts on their positions. Matrices are complex and unitary, distances and segment parameters are real, and the topology is the usual topology of the complex plane.",
+    "nonvacuity": "Jordan separation ensures that the bounded component exists when the Jordan hypothesis holds. The v2 Zhang–Ma example, as formalized by the pinned theorem, has a Jordan exterior frontier and a bounded component containing zero, and the determinant value is outside its closure.",
+    "preparer": "site-publication-69f81e3a2724f50d0260e22f194baa225b64d44f",
+    "reviewer": "site-review-2ImVGNYPuj9DyWhhigJ-3iKSVnImWfigdVx2UlhPRLg",
+    "source_sha256": "24b6815f40c5f1819f0dc66da0024b609542e14d2e338f1b06492fe243e3103f",
+    "target_digest": "918ffc04395c959822f23108821911de72776d410af1c889686f3a357f787eff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexander Kovačec"
+    ],
+    "locator": "DMUC Preprint 26-11, v1, §2, p. 5, Conjecture 7 and Definition 6(b).",
+    "path": "README.md",
+    "prior_credit": "Alexander Kovačec proposed Conjecture 7 in v1 and reports a four-dimensional counterexample found in June 2026. His November 2026 revision presents independent three-dimensional counterexamples by Wenlin Zhang and Haobo Ma, and by Dev D. Goyal. TrureTuring formalizes the Zhang–Ma witness and refutes v1 Conjecture 7 in the pinned result declaration.",
+    "revision": "69f81e3a2724f50d0260e22f194baa225b64d44f",
+    "sha256": "24b6815f40c5f1819f0dc66da0024b609542e14d2e338f1b06492fe243e3103f"
+  },
+  "source_digest": "24b6815f40c5f1819f0dc66da0024b609542e14d2e338f1b06492fe243e3103f",
+  "sources": {
+    "README.md": {
+      "sha256": "24b6815f40c5f1819f0dc66da0024b609542e14d2e338f1b06492fe243e3103f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen _root_.Matrix\nopen scoped BigOperators\n\nnoncomputable def KovacecMOC.sigmaPoint {n : ℕ} (a b : Fin n → ℂ) (sigma : Equiv.Perm (Fin n)) : ℂ :=\n  ∏ i, (a i + b (sigma i))\n\nnoncomputable def KovacecMOC.detRange {n : ℕ} (a b : Fin n → ℂ) : Set ℂ :=\n  {z | ∃ U ∈ unitaryGroup (Fin n) ℂ, z = (diagonal a + U * diagonal b * star U).det}\n\nnoncomputable def KovacecMOC.graph {n : ℕ} (a b : Fin n → ℂ) : Set ℂ :=\n  ⋃ (sigma : Equiv.Perm (Fin n)) (i : Fin n) (j : Fin n) (_ : i ≠ j),\n    segment ℝ (KovacecMOC.sigmaPoint a b sigma)\n      (KovacecMOC.sigmaPoint a b (sigma * Equiv.swap i j))\n\ndef KovacecMOC.exterior (G : Set ℂ) : Set ℂ :=\n  {p | ∀ M : ℝ, 0 < M → ∃ q : ℂ, dist p q = M ∧ Disjoint (segment ℝ p q) G}\n\ndef KovacecMOC.IsJordanCurve (J : Set ℂ) : Prop :=\n  ∃ gamma : Circle → ℂ, Continuous gamma ∧ Function.Injective gamma ∧ Set.range gamma = J\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (a b : Fin n → ℂ),\n    KovacecMOC.IsJordanCurve (frontier (KovacecMOC.exterior (KovacecMOC.graph a b))) →\n      ∀ x ∉ frontier (KovacecMOC.exterior (KovacecMOC.graph a b)),\n        Bornology.IsBounded\n          (connectedComponentIn (frontier (KovacecMOC.exterior (KovacecMOC.graph a b)))ᶜ x) →\n          KovacecMOC.detRange a b ⊆\n            closure (connectedComponentIn\n              (frontier (KovacecMOC.exterior (KovacecMOC.graph a b)))ᶜ x)\n",
+    "state": "preparing",
+    "target_digest": "918ffc04395c959822f23108821911de72776d410af1c889686f3a357f787eff"
+  },
+  "target_id": "proposition"
+}
