@@ -24,6 +24,30 @@
           "value": "这个包络由置换乘积之间的换位线段构成。原题问这些线段能否给出比经典马库斯–德奥利维拉猜想中的凸包更紧的行列式值域约束。"
         }
       },
+      "review": {
+        "boundary_cases": "Repeated spectral entries and coincident permutation products are retained. For n below two the edge union is empty and its exterior has empty frontier, which cannot satisfy the Jordan hypothesis. Closure includes the boundary of the bounded component and the exterior definition restricts radii to positive reals.",
+        "correspondence": {
+          "conclusion": "The determinant range is contained in the closure of the bounded component. The request registers the positive universal conjecture, and the existing citation proves its negation.",
+          "correspondence": "Finite indexing preserves the two multisets with multiplicity. Jordan separation identifies the unique bounded component of the complement, so quantifying over its points is equivalent to using the component denoted J(A,B).",
+          "definitions": "The finite complex multisets, unitary determinant range, permutation products, closed transposition segments and straight-segment exterior match the v1 definitions. The Jordan curve is the full image of a continuous injective map from the circle.",
+          "hypotheses": "The exterior frontier must be a Jordan curve. For a point in its complement, the target requires boundedness of its connected component to select the Jordan interior.",
+          "reviewer": "site-review-2ImVGNYPuj9DyWhhigJ-3iKSVnImWfigdVx2UlhPRLg",
+          "scope": "The audit covers the v1 Conjecture 7 only. The classical convex-hull conjecture, v2 conditional lower inclusion and v2 research questions have distinct scopes and coordinates.",
+          "source_statement": "The registered question is Kovačec’s DMUC Preprint 26-11 v1, §2, p. 5, Conjecture 7, read with Definition 6(b) and the definitions on pp. 2 and 4."
+        },
+        "dependencies": "The frozen target imports Mathlib for the finite, matrix, metric and topological definitions. The separate Solution.lean cites TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. Jordan separation explains the correspondence of the source and Lean component selectors.",
+        "domains": "The dimension is natural, the spectra are Fin n-indexed complex families and the permutation group acts on their positions. Matrices are complex and unitary, distances and segment parameters are real, and the topology is the usual topology of the complex plane.",
+        "evidence": {
+          "audit_sha256": "7da11f236e88aa5a1786841c426dd60da493b766c9fb32b653122e601922f779",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf545be9cec9c3a35ccce466791aff68ea55508ae938dce1093ecdbe4f5ef7a3"
+        },
+        "nonvacuity": "Jordan separation ensures that the bounded component exists when the Jordan hypothesis holds. The v2 Zhang–Ma example, as formalized by the pinned theorem, has a Jordan exterior frontier and a bounded component containing zero, and the determinant value is outside its closure.",
+        "preparer": "site-publication-69f81e3a2724f50d0260e22f194baa225b64d44f",
+        "reviewer": "site-review-2ImVGNYPuj9DyWhhigJ-3iKSVnImWfigdVx2UlhPRLg",
+        "source_sha256": "24b6815f40c5f1819f0dc66da0024b609542e14d2e338f1b06492fe243e3103f",
+        "target_digest": "918ffc04395c959822f23108821911de72776d410af1c889686f3a357f787eff"
+      },
       "source": {
         "authors": [
           "Alexander Kovačec"
@@ -34,7 +58,7 @@
         "revision": "69f81e3a2724f50d0260e22f194baa225b64d44f",
         "sha256": "24b6815f40c5f1819f0dc66da0024b609542e14d2e338f1b06492fe243e3103f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "918ffc04395c959822f23108821911de72776d410af1c889686f3a357f787eff"
     }
   }
